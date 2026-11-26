@@ -1,12 +1,15 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { render } from '../dist-ssr/prerender.js'
 const pages = [
  ['/', 'Cybersecurity & Digital Solutions | PAKT Consulting', 'PAKT Consulting is a UK specialist consultancy supporting cybersecurity, application development and practical AI-powered solutions.'],
  ['/about', 'About PAKT Consulting | UK Technology Consultancy', 'A small, independent UK consultancy taking a practical, security-conscious approach to technology.'],
  ['/services', 'Cybersecurity, App Development & AI | PAKT Consulting', 'Explore cybersecurity consultancy, application development and AI-powered solutions shaped around your business needs.'],
  ['/contact', 'Discuss Your Project | PAKT Consulting', 'Contact PAKT Consulting to discuss cybersecurity, an application idea or a practical AI use case.'],
+ ['/products', 'Products & Automation | PAKT Consulting', 'Explore practical digital auditing tools and business automation from PAKT Consulting.'],
+ ['/products/seo-website-security-auditor', 'SEO Website & Security Auditor Pro | PAKT Consulting', 'Identify SEO weaknesses and passive website security configuration issues. Available on Apify at US$0.01 per successfully audited page.'],
  ['/404', 'Page Not Found | PAKT Consulting', 'Find your way back to PAKT Consulting.'],
 ]
+await mkdir('dist/products', { recursive: true })
 const template = await readFile('dist/index.html', 'utf8')
 const escape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 for (const [path, title, description] of pages) {

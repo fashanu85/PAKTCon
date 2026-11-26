@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-const pages = ['index', 'about', 'services', 'contact']
+const pages = ['index', 'about', 'services', 'contact', 'products', 'products/seo-website-security-auditor']
 const titles = new Set()
 for (const page of pages) {
  const html = await readFile(`dist/${page}.html`, 'utf8')
@@ -15,7 +15,7 @@ for (const page of pages) {
  assert.match(html, new RegExp(`<link rel="canonical" href="https://www.paktconsulting.co.uk/${page === 'index' ? '' : page}"`))
  for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
   if (href === '/' || href.startsWith('/assets/') || href === '/pakt-mark.svg') continue
-  assert.ok(['/about', '/services', '/contact'].includes(href), `${page}: unexpected internal route ${href}`)
+  assert.ok(['/about', '/services', '/contact', '/products', '/products/seo-website-security-auditor'].includes(href), `${page}: unexpected internal route ${href}`)
  }
 }
 const notFound = await readFile('dist/404.html', 'utf8')

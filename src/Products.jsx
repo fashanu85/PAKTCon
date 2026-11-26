@@ -1,0 +1,24 @@
+import { Link } from 'react-router-dom';
+
+const productPath = '/products/seo-website-security-auditor';
+const marketplace = 'https://apify.com/alabaster_queue/seo-website-security-auditor-pro';
+
+export function ProductFeature() {
+  return <section className="section product-feature"><div className="container">
+    <p className="eyebrow">PRODUCTS &amp; AUTOMATION</p>
+    <div className="product-grid"><div><h2>One website.<br />One audit.<br /><em>Clear actions.</em></h2><p className="section-intro">Practical tools to reduce repetitive work and help you decide what to improve next.</p></div>
+      <article className="product-card"><p className="eyebrow">AVAILABLE ON APIFY</p><h3>SEO Website &amp; Security Auditor Pro</h3><p>Identify SEO weaknesses and passive website security configuration issues through one automated assessment.</p><p className="product-price">US$0.01 <span>per successfully audited page</span></p><Link className="button button-gold" to={productPath}>Explore the product <span aria-hidden="true">↗</span></Link></article>
+    </div></div></section>;
+}
+
+export function Products() {
+  return <><section className="page-intro"><div className="container"><p className="eyebrow">PRODUCTS &amp; AUTOMATION</p><h1>Practical tools.<br /><em>Less repetitive work.</em></h1><p className="hero-description">Explore focused tools from PAKT Consulting, designed to turn information into useful next steps.</p></div></section><ProductFeature /><section className="section light"><div className="container split"><div><h2>Need a solution shaped<br />around your business?</h2></div><div><p>Discuss application development, practical AI implementation or business workflow automation with PAKT.</p><Link className="text-link" to="/services">Explore our services →</Link></div></div></section></>;
+}
+
+export function AuditorProduct() {
+  return <><section className="page-intro product-intro"><div className="container"><Link className="text-link product-back" to="/products">← Products &amp; Automation</Link><p className="eyebrow">AVAILABLE ON APIFY</p><h1>SEO Website &amp;<br />Security Auditor Pro</h1><p className="product-tagline">One website. One audit. Clear actions.</p><p className="hero-description">Identify SEO weaknesses and passive website security configuration issues through one automated assessment.</p><div className="actions"><a className="button button-gold" href={marketplace}>View product and run an audit <span aria-hidden="true">↗</span></a><a className="text-link" href="#pricing">See pricing ↓</a></div></div></section>
+    <section className="section light"><div className="container split"><div><p className="eyebrow">A PRACTICAL STARTING POINT</p><h2>Understand findings.<br />Prioritise improvements.</h2><p>Built for website owners, developers and small agencies who want a clearer starting point for website improvements.</p></div><div><h3>What it provides</h3><ul className="deliverables"><li>Static HTML SEO checks.</li><li>Passive HTTP security configuration checks.</li><li>Actionable recommendations to help prioritise improvements.</li><li>Clear reporting of assessment coverage and limitations.</li></ul></div></div></section>
+    <section className="section" id="pricing"><div className="container product-grid"><div><p className="eyebrow">STRAIGHTFORWARD PRICING</p><h2>Pay per successfully<br />audited page.</h2><p>There is no Actor start fee. Failed requests and skipped pages are not charged.</p><p>View the current pricing and run settings on Apify before starting your assessment.</p></div><div className="product-card"><p className="product-price">US$0.01 <span>per successfully audited page</span></p><dl className="price-examples"><div><dt>100 successfully audited pages</dt><dd>US$1</dd></div><div><dt>1,000 successfully audited pages</dt><dd>US$10</dd></div></dl><a className="button button-gold" href={marketplace}>Run on Apify <span aria-hidden="true">↗</span></a></div></div></section>
+    <section className="section light"><div className="container split"><div><p className="eyebrow">UNDERSTAND THE SCOPE</p><h2>Clear limits.<br />Informed decisions.</h2></div><div><p>This is an automated assessment of supported public web pages. It does not render JavaScript or perform intrusive security testing.</p><p>Findings require context and do not establish that a website is secure or guarantee search rankings. Review the reported coverage and limitations alongside the recommendations.</p><p>Use the tool for websites you own or are authorised to assess.</p></div></div></section>
+    <section className="contact-band"><div className="container band-inner"><div><p className="eyebrow">TAKE THE NEXT STEP</p><h2>Need help acting<br />on the findings?</h2><p>Discuss appropriate improvements with PAKT Consulting.</p></div><Link className="button button-gold" to="/contact">Discuss your requirements <span aria-hidden="true">↗</span></Link></div></section></>;
+}
